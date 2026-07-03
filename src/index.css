@@ -1,0 +1,132 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-cookie-brown: #8B5E3C;
+  --color-caramel: #D9A066;
+  --color-warm-bg: #FFF8F1;
+  --color-warm-accent: #FFE6B5;
+  --color-cookie-text: #2F2F2F;
+  --color-whatsapp: #25D366;
+
+  --font-poppins: "Poppins", sans-serif;
+  --font-inter: "Inter", sans-serif;
+}
+
+/* Custom Selector-based Dark Mode variant for Tailwind CSS v4 */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --theme-bg: #FFF8F1;
+  --theme-text: #2F2F2F;
+  --theme-card-bg: #FFFFFF;
+  --theme-card-border: rgba(139, 94, 60, 0.15);
+  --theme-shadow: 0 10px 30px -10px rgba(139, 94, 60, 0.12);
+  --theme-navbar-bg: rgba(255, 248, 241, 0.8);
+  --theme-subtext: #5C5C5C;
+}
+
+.dark {
+  --theme-bg: #1A100B; /* Deep dark cocoa */
+  --theme-text: #F7EFE9; /* Warm cream */
+  --theme-card-bg: #261811; /* Rich dark chocolate card */
+  --theme-card-border: rgba(217, 160, 102, 0.15);
+  --theme-shadow: 0 10px 35px -10px rgba(0, 0, 0, 0.6);
+  --theme-navbar-bg: rgba(26, 16, 11, 0.8);
+  --theme-subtext: #C7B8AF;
+}
+
+/* Custom styles and scroll resets */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-inter);
+  background-color: var(--theme-bg);
+  color: var(--theme-text);
+  overflow-x: hidden;
+  transition: background-color 0.5s ease, color 0.3s ease;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-poppins);
+}
+
+/* Custom Hide Scrollbar utility */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Glassmorphism utility */
+.glass-effect {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--theme-card-border);
+}
+
+/* Premium shadows */
+.premium-shadow {
+  box-shadow: var(--theme-shadow);
+}
+
+/* Keyframes for floating animations */
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-15px) rotate(3deg);
+  }
+}
+
+@keyframes float-medium {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-25px) rotate(-6deg);
+  }
+}
+
+@keyframes float-fast {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(5deg);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 8s ease-in-out infinite;
+}
+
+.animate-float-medium {
+  animation: float-medium 6s ease-in-out infinite;
+}
+
+.animate-float-fast {
+  animation: float-fast 4s ease-in-out infinite;
+}
+
+/* Masonry grid styles */
+.masonry-grid {
+  display: flex;
+  margin-left: -1.5rem; /* gutter size offset */
+  width: auto;
+}
+
+.masonry-grid-col {
+  padding-left: 1.5rem; /* gutter size */
+  background-clip: padding-box;
+}
+
+/* Custom scroll bar indicator */
+.scroll-bar-indicator {
+  transition: width 0.1s ease;
+}
