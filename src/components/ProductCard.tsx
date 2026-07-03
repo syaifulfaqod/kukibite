@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useRef } from "react";
 import { Plus } from "lucide-react";
 import { motion } from "framer-motion";
 import { type Product } from "../data/products";
@@ -10,10 +10,20 @@ interface ProductCardProps {
 }
 
 export const ProductCard: React.FC<ProductCardProps> = ({ product, index }) => {
-  const { addToCart } = useCart();
+  const { addToCart, triggerFlyAnimation } = useCart();
+  const imageRef = useRef<HTMLImageElement>(null);
 
   const formatPrice = (val: number) => {
     return "Rp " + val.toLocaleString("id-ID");
+  };
+
+  const handleAddToCart = () => {
+    if (imageRef.current) {
+      const rect = imageRef.current.getBoundingClientRect();
+      triggerFlyAnimation(product, rect);
+    } else {
+      addToCart(product);
+    }
   };
 
   return (
@@ -35,6 +45,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, index }) => {
         )}
 
         <img
+          ref={imageRef}
           src={product.image}
           alt={`${product.name} premium homemade cookie`}
           className="w-full h-full object-cover object-center transform group-hover:scale-105 transition-transform duration-700"
@@ -76,7 +87,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, index }) => {
           </div>
 
           <button
-            onClick={() => addToCart(product)}
+            onClick={handleAddToCart}
             className="flex items-center gap-1.5 bg-cookie-brown hover:bg-cookie-brown/90 dark:bg-caramel dark:hover:bg-caramel/90 text-white dark:text-[#1A100B] px-4 py-2.5 rounded-full font-semibold text-xs transition-all duration-300 shadow-sm hover:shadow hover:-translate-y-0.5 cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" />

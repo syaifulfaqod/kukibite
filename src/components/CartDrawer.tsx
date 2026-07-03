@@ -95,10 +95,10 @@ export const CartDrawer: React.FC = () => {
                       🍪
                     </div>
                     <h4 className="font-poppins text-base font-bold text-cookie-brown dark:text-caramel mb-2">
-                      Your cart is empty!
+                      Your cart is empty.
                     </h4>
                     <p className="font-inter text-xs text-cookie-text/60 dark:text-warm-bg/60 max-w-[240px] leading-relaxed mb-6">
-                      Add some freshly baked premium cookies to get your sweet happiness started.
+                      Let's add some delicious cookies!
                     </p>
                     <button
                       onClick={() => setIsCartOpen(false)}

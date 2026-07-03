@@ -6,6 +6,17 @@ export interface CartItemType {
   quantity: number;
 }
 
+export interface FlyingCookieType {
+  id: number;
+  product: Product;
+  startRect: DOMRect;
+}
+
+export interface ToastType {
+  id: number;
+  message: string;
+}
+
 interface CartContextType {
   cart: CartItemType[];
   isCartOpen: boolean;
@@ -16,6 +27,14 @@ interface CartContextType {
   clearCart: () => void;
   cartTotal: number;
   cartCount: number;
+  
+  // Animation and toast coordination
+  flyingCookies: FlyingCookieType[];
+  triggerFlyAnimation: (product: Product, startRect: DOMRect) => void;
+  removeFlyingCookie: (id: number) => void;
+  toasts: ToastType[];
+  addToast: (message: string) => void;
+  removeToast: (id: number) => void;
 }
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
@@ -35,6 +54,8 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
   });
 
   const [isCartOpen, setIsCartOpen] = useState(false);
+  const [flyingCookies, setFlyingCookies] = useState<FlyingCookieType[]>([]);
+  const [toasts, setToasts] = useState<ToastType[]>([]);
 
   // Sync to localStorage
   useEffect(() => {
@@ -51,8 +72,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
       }
       return [...prev, { product, quantity: 1 }];
     });
-    // Automatically open cart drawer when adding an item for micro-interaction
-    setIsCartOpen(true);
+    // Drawer should NOT open automatically anymore per user requirements.
   };
 
   const updateQuantity = (productId: string, amount: number) => {
@@ -65,7 +85,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
           }
           return item;
         })
-        .filter((item) => item.quantity > 0); // Remove item if quantity goes to 0 or below
+        .filter((item) => item.quantity > 0);
     });
   };
 
@@ -75,6 +95,33 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const clearCart = () => {
     setCart([]);
+  };
+
+  // Fly animation triggers
+  const triggerFlyAnimation = (product: Product, startRect: DOMRect) => {
+    const newFly = {
+      id: Date.now() + Math.random(), // Unique ID
+      product,
+      startRect,
+    };
+    setFlyingCookies((prev) => [...prev, newFly]);
+  };
+
+  const removeFlyingCookie = (id: number) => {
+    setFlyingCookies((prev) => prev.filter((cookie) => cookie.id !== id));
+  };
+
+  // Toast triggers
+  const addToast = (message: string) => {
+    const newToast = {
+      id: Date.now() + Math.random(),
+      message,
+    };
+    setToasts((prev) => [...prev, newToast]);
+  };
+
+  const removeToast = (id: number) => {
+    setToasts((prev) => prev.filter((toast) => toast.id !== id));
   };
 
   const cartTotal = cart.reduce((total, item) => total + item.product.price * item.quantity, 0);
@@ -92,6 +139,12 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
         clearCart,
         cartTotal,
         cartCount,
+        flyingCookies,
+        triggerFlyAnimation,
+        removeFlyingCookie,
+        toasts,
+        addToast,
+        removeToast,
       }}
     >
       {children}
